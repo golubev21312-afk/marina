@@ -295,7 +295,12 @@ export default function AdminPage() {
           <button type="button" onClick={() => setQrOpen(true)}>
             QR-код сайта
           </button>
-          <button type="button" disabled={items.length === 0} onClick={() => downloadProductsExcel(items, categoryTitle)}>
+          <button
+            type="button"
+            disabled={items.length === 0}
+            title={items.length === 0 ? 'Пока нет товаров — добавьте первый' : undefined}
+            onClick={() => downloadProductsExcel(items, categoryTitle)}
+          >
             Товары в Excel
           </button>
           {pb.authStore.record?.collectionName === 'editors' && (
